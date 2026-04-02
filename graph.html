@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chart Studio | MarketWeave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero subpage-hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MW</span>
+          <div>
+            <p class="brand-name">MarketWeave</p>
+            <p class="brand-copy">Chart studio for side-by-side momentum reading</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/stocks.html">Signals</a>
+          <a class="nav-link" href="/forecast.html">Outlook</a>
+          <a class="nav-link active" href="/graph.html">Studio</a>
+        </div>
+        <button class="theme-toggle" type="button" id="themeToggle">Dark mode</button>
+      </nav>
+
+      <section class="subpage-intro">
+        <p class="eyebrow">Chart studio</p>
+        <h1>Make one chart the headline and keep the rest within reach.</h1>
+        <p class="hero-text">
+          The studio page gives the selected stock more room while mini charts stay visible as fast-switch comparison cards below.
+        </p>
+      </section>
+    </header>
+
+    <main class="subpage-main">
+      <section class="graph-page-layout">
+        <article class="insight-panel graph-stage">
+          <div class="panel-title-row">
+            <div>
+              <p class="panel-label">Primary chart</p>
+              <h2 id="graphPageTitle">Reliance Industries</h2>
+            </div>
+            <div class="price-chip graph-price-chip">
+              <span id="graphPagePrice">INR 2,945.30</span>
+              <small id="graphPageChange">+1.24%</small>
+            </div>
+          </div>
+
+          <div class="chart-wrap graph-stage-wrap">
+            <canvas id="bigGraph" width="920" height="420" aria-label="Large stock graph"></canvas>
+          </div>
+
+          <div class="graph-stage-meta">
+            <div class="feature-chip">
+              <span>Session range</span>
+              <strong id="graphPageRange">INR 2,912.20 - INR 2,971.40</strong>
+            </div>
+            <div class="feature-chip">
+              <span>Volume</span>
+              <strong id="graphPageVolume">8.1M</strong>
+            </div>
+            <div class="feature-chip">
+              <span>Signal</span>
+              <strong id="graphPageSignal">Bullish Momentum</strong>
+            </div>
+          </div>
+        </article>
+
+        <section>
+          <div class="section-heading section-heading-stacked">
+            <div>
+              <p class="eyebrow">Quick swap panel</p>
+              <h2>Mini Charts</h2>
+            </div>
+            <p class="section-copy">Choose any card below to promote that company into the main chart stage.</p>
+          </div>
+          <div class="mini-graph-grid" id="miniGraphGrid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="graph-page.js"></script>
+</body>
+</html>

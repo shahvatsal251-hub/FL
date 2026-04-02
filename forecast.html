@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outlook Board | MarketWeave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="forecast-page">
+  <div class="page-shell">
+    <header class="hero subpage-hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MW</span>
+          <div>
+            <p class="brand-name">MarketWeave</p>
+            <p class="brand-copy">Plain-language forecast cards with live-style motion</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/stocks.html">Signals</a>
+          <a class="nav-link active" href="/forecast.html">Outlook</a>
+          <a class="nav-link" href="/graph.html">Studio</a>
+        </div>
+        <button class="theme-toggle" type="button" id="themeToggle">Dark mode</button>
+      </nav>
+
+      <section class="subpage-intro">
+        <p class="eyebrow">Forecast board</p>
+        <h1>Read the next-session posture without decoding trading jargon.</h1>
+        <p class="hero-text">
+          Each card surfaces confidence, range, and directional bias in a calmer layout so the whole page reads more like a market briefing.
+        </p>
+      </section>
+    </header>
+
+    <main class="subpage-main">
+      <section class="section-heading section-heading-stacked">
+        <div>
+          <p class="eyebrow">Today’s outlooks</p>
+          <h2>Outlook Board</h2>
+        </div>
+        <p class="section-copy">The forecast cards below preserve the app’s original prediction logic while presenting it in a more modern way.</p>
+        <p class="live-board-note" id="forecastBoardNote">Live forecast board initializing...</p>
+      </section>
+
+      <section class="forecast-board" id="forecastBoard"></section>
+    </main>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="forecast-page.js"></script>
+</body>
+</html>

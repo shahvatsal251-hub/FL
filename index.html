@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketWeave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MW</span>
+          <div>
+            <p class="brand-name">MarketWeave</p>
+            <p class="brand-copy">A fresh market dashboard for Indian equities</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a class="nav-link active" href="/">Overview</a>
+          <a class="nav-link" href="/stocks.html">Signals</a>
+          <a class="nav-link" href="/forecast.html">Outlook</a>
+          <a class="nav-link" href="/graph.html">Studio</a>
+          <a class="nav-link" href="/sustainable.html">Sustainability</a>
+        </div>
+        <button class="theme-toggle" type="button" id="themeToggle">Dark mode</button>
+      </nav>
+
+      <div class="hero-grid">
+        <section class="hero-copy">
+          <p class="eyebrow">Designed for daily clarity</p>
+          <h1>See the market like a briefing, not a spreadsheet.</h1>
+          <p class="hero-text">
+            MarketWeave reframes the same stock-tracking idea into a calmer dashboard with faster scanning, cleaner chart focus, and plain-language momentum cues.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-button button-link" href="/stocks.html">Open Signal Deck</a>
+            <a class="secondary-button button-link" href="/graph.html">Launch Chart Studio</a>
+            <a class="secondary-button button-link" href="/sustainable.html">Open Sustainability Lab</a>
+          </div>
+
+          <div class="hero-pills">
+            <span class="hero-pill">Live-style motion demo</span>
+            <span class="hero-pill">Forecast cues in plain English</span>
+            <span class="hero-pill">Built for desktop and mobile</span>
+          </div>
+
+          <div class="metric-row">
+            <article class="metric-card">
+              <span>Coverage</span>
+              <strong>4 flagship names</strong>
+            </article>
+            <article class="metric-card">
+              <span>Refresh rhythm</span>
+              <strong>1 second simulation</strong>
+            </article>
+            <article class="metric-card">
+              <span>Decision layer</span>
+              <strong>Signal + range + bias</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="hero-panel interactive-panel" id="heroPanel">
+          <div class="panel-title-row">
+            <div>
+              <p class="panel-label">Live studio</p>
+              <h2 id="selectedStockName">Loading stock...</h2>
+              <p class="market-note">Tap any company below to redirect the whole briefing around it.</p>
+            </div>
+            <div class="price-chip">
+              <span id="livePrice">Loading...</span>
+              <small id="liveChange">--</small>
+            </div>
+          </div>
+
+          <a class="chart-wrap chart-link" id="chartLink" href="/graph.html" aria-label="Open detailed graph view">
+            <canvas id="liveChart" width="760" height="340" aria-label="Live stock chart"></canvas>
+          </a>
+
+          <div class="graph-insights">
+            <article class="graph-insight-card">
+              <span>Engine state</span>
+              <strong id="graphStatus">Streaming</strong>
+              <p>Demo motion keeps the board feeling active between actual data refreshes.</p>
+            </article>
+            <article class="graph-insight-card">
+              <span>Session envelope</span>
+              <strong id="graphRange">Loading...</strong>
+              <p>Quick reading of the selected stock's intraday high-low zone.</p>
+            </article>
+            <article class="graph-insight-card">
+              <span>Momentum read</span>
+              <strong id="graphPulse">Loading...</strong>
+              <p id="graphPulseCopy">Loading quick pulse description.</p>
+            </article>
+          </div>
+
+          <div class="ticker-strip" id="tickerStrip"></div>
+        </section>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">Market menu</p>
+          <h2>Featured companies</h2>
+        </div>
+        <p class="section-copy">Use the card grid to switch the live chart, summary, and forecast panels together.</p>
+      </section>
+
+      <section class="market-grid">
+        <div class="stock-grid" id="stockGrid"></div>
+
+        <article class="insight-panel">
+          <p class="panel-label">Signal readout</p>
+          <div class="panel-title-row">
+            <h3 id="forecastSignal">Loading...</h3>
+            <span class="confidence-badge" id="forecastConfidence">Loading...</span>
+          </div>
+
+          <div class="forecast-range">
+            <div>
+              <span>Projected range</span>
+              <strong id="forecastRange">Loading...</strong>
+            </div>
+            <div>
+              <span>Bias</span>
+              <strong id="forecastBias">Loading...</strong>
+            </div>
+          </div>
+
+          <ul class="forecast-points" id="forecastPoints"></ul>
+          <p class="disclaimer">Educational signal only. This redesigned version is still not financial advice.</p>
+        </article>
+      </section>
+
+      <section class="insight-grid">
+        <article class="insight-panel">
+          <div class="panel-title-row">
+            <div>
+              <p class="panel-label">Company snapshot</p>
+              <h3 id="snapshotName">Loading stock...</h3>
+            </div>
+            <span class="market-tag" id="snapshotExchange">--</span>
+          </div>
+
+          <div class="snapshot-grid">
+            <div>
+              <span>Current price</span>
+              <strong id="snapshotPrice">Loading...</strong>
+            </div>
+            <div>
+              <span>Day high</span>
+              <strong id="snapshotHigh">Loading...</strong>
+            </div>
+            <div>
+              <span>Day low</span>
+              <strong id="snapshotLow">Loading...</strong>
+            </div>
+            <div>
+              <span>Volume</span>
+              <strong id="snapshotVolume">Loading...</strong>
+            </div>
+          </div>
+
+          <p class="company-summary" id="companySummary">Fetching the selected company summary...</p>
+        </article>
+
+        <article class="insight-panel">
+          <p class="panel-label">Why this redesign works better</p>
+          <div class="signal-grid">
+            <div class="signal-card">
+              <span>Focus</span>
+              <strong>One action zone</strong>
+              <p class="company-summary">The chart, signal, and switching controls sit closer together, so the page feels more intentional.</p>
+            </div>
+            <div class="signal-card">
+              <span>Legibility</span>
+              <strong>Warmer visual system</strong>
+              <p class="company-summary">The new palette avoids default-looking gradients and gives the app a more designed identity.</p>
+            </div>
+            <div class="signal-card">
+              <span>Portability</span>
+              <strong>Still same backend</strong>
+              <p class="company-summary">All of the existing API routes and chart logic remain compatible, so it still runs on your device.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

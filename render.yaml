@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: stockpulse
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: "npm start"

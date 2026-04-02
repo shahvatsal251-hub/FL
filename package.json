@@ -1,0 +1,13 @@
+{
+  "name": "marketweave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Redesigned stock dashboard with charts, snapshots, and beginner-friendly outlooks",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

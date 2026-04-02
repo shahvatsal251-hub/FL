@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Deck | MarketWeave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero subpage-hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MW</span>
+          <div>
+            <p class="brand-name">MarketWeave</p>
+            <p class="brand-copy">Signal deck for featured Indian stocks</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link active" href="/stocks.html">Signals</a>
+          <a class="nav-link" href="/forecast.html">Outlook</a>
+          <a class="nav-link" href="/graph.html">Studio</a>
+        </div>
+        <button class="theme-toggle" type="button" id="themeToggle">Dark mode</button>
+      </nav>
+
+      <section class="subpage-intro">
+        <p class="eyebrow">Selection board</p>
+        <h1>Compare names quickly, then drill into one clean spotlight.</h1>
+        <p class="hero-text">
+          This page turns the browse experience into a tighter card wall with a single decision panel, keeping the same market data underneath.
+        </p>
+      </section>
+    </header>
+
+    <main class="subpage-main">
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">Interactive list</p>
+          <h2>Signal Deck</h2>
+        </div>
+        <p class="section-copy">Click any card to refresh the spotlight panel with its latest simulated movement and summary.</p>
+      </section>
+
+      <section class="explore-layout">
+        <div class="stock-grid" id="exploreStockGrid"></div>
+
+        <article class="insight-panel spotlight-panel">
+          <div class="panel-title-row">
+            <div>
+              <p class="panel-label">Spotlight panel</p>
+              <h3 id="exploreName">Loading stock...</h3>
+            </div>
+            <span class="market-tag" id="exploreExchange">--</span>
+          </div>
+
+          <div class="snapshot-grid">
+            <div>
+              <span>Current price</span>
+              <strong id="explorePrice">Loading...</strong>
+            </div>
+            <div>
+              <span>Day move</span>
+              <strong id="exploreChange">--</strong>
+            </div>
+            <div>
+              <span>Day high</span>
+              <strong id="exploreHigh">Loading...</strong>
+            </div>
+            <div>
+              <span>Day low</span>
+              <strong id="exploreLow">Loading...</strong>
+            </div>
+          </div>
+
+          <div class="feature-bar">
+            <div class="feature-chip">
+              <span>Volume</span>
+              <strong id="exploreVolume">Loading...</strong>
+            </div>
+            <div class="feature-chip">
+              <span>Signal</span>
+              <strong id="exploreSignal">Loading...</strong>
+            </div>
+          </div>
+
+          <p class="company-summary" id="exploreSummary">Fetching the selected company summary...</p>
+
+          <div class="hero-actions">
+            <a class="primary-button button-link" href="/forecast.html">Open Outlook Board</a>
+            <a class="secondary-button button-link" href="/graph.html">Open Chart Studio</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="stocks-page.js"></script>
+</body>
+</html>
