@@ -269,13 +269,7 @@ function setupPanelHoverEffect() {
 }
 
 async function loadStocks() {
-  const response = await fetch("/api/stocks");
-
-  if (!response.ok) {
-    throw new Error("Unable to load stock data");
-  }
-
-  const payload = await response.json();
+  const payload = await window.fetchMarketWeaveStocks();
   const nextStocks = payload.stocks || [];
 
   if (!nextStocks.length) {

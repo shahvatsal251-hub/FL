@@ -133,8 +133,7 @@ function renderMiniGraphs() {
 }
 
 async function initGraphPage() {
-  const response = await fetch("/api/stocks");
-  const payload = await response.json();
+  const payload = await window.fetchMarketWeaveStocks();
   const nextStocks = payload.stocks || [];
   const requested = getQuerySelectedId();
   const previousSelection = selectedGraphId || requested;

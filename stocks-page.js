@@ -118,8 +118,7 @@ function tickExploreStocks() {
 }
 
 async function initExplorePage() {
-  const response = await fetch("/api/stocks");
-  const payload = await response.json();
+  const payload = await window.fetchMarketWeaveStocks();
   const nextStocks = payload.stocks || [];
   const previousSelection = selectedExploreId;
   exploreStocks = hydrateExploreStocks(nextStocks);

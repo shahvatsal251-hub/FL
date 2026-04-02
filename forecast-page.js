@@ -137,14 +137,17 @@ function tickForecastBoard() {
 }
 
 async function loadForecastBoard() {
-  const response = await fetch("/api/stocks");
-  const payload = await response.json();
+  const payload = await window.fetchMarketWeaveStocks();
   forecastStocks = (payload.stocks || []).map((stock) => ({
     ...stock,
     baseSeries: [...stock.baseSeries]
   }));
 
-  const sourceLabel = payload.source === "alpha_vantage" ? "Live market feed connected" : "Demo fallback feed active";
+  const sourceLabel = payload.source === "alpha_vantage"
+    ? "Live market feed connected"
+    : payload.source === "browser_fallback"
+      ? "Bundled browser fallback feed active"
+      : "Demo fallback feed active";
   const warningLabel = payload.warning ? ` ${payload.warning}` : "";
   forecastBoardNote.textContent = `${sourceLabel}. Forecast cards animate between refreshes.${warningLabel}`;
   renderForecastBoard();
